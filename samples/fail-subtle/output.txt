@@ -1,0 +1,9 @@
+brief-linter  samples/fail-subtle/brief.md
+259 words · 15 rules · 1 error(s) · 0 warning(s)
+
+ERROR  TMB008 no-invented-numbers
+        found: unsourced: 12,000 people (line 17)
+        fix:   Delete the figure or attach a public source; sizes and counts that describe the deliverable are fine.
+        why:   The kit allows only fact-sheet claims and forbids invented user numbers, earnings, fees, partners and dates; a sourced number is checkable, an unsourced one is a trap for the requester.
+
+Fix the errors before posting; warnings are judgement calls.

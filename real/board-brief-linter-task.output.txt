@@ -1,0 +1,14 @@
+brief-linter  real/board-brief-linter-task.md
+588 words · 15 rules · 1 error(s) · 1 warning(s)
+
+ERROR  TMB003 acceptance-checklist-present
+        found: no acceptance-checklist section at all
+        fix:   Add an acceptance checklist of 3 to 5 yes/no lines a worker can self-test before submitting.
+        why:   Judged work on this board is accepted against stated criteria; a checklist turns the requester's taste into something a worker can check before spending time.
+
+warn   TMB014 reuse-originality-stated
+        found: none of: original, new, not previously, first time, reuse…
+        fix:   Say whether reused templates or earlier work are allowed, and disclose required third-party assets.
+        why:   Bounties that do not say this collect near-identical entries; the kit requires disclosing templates and third-party assets, and one entry per wallet.
+
+Fix the errors before posting; warnings are judgement calls.

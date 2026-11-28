@@ -1,0 +1,4 @@
+brief-linter  samples/control-sourced/brief.md
+261 words · 15 rules · 0 error(s) · 0 warning(s)
+
+No rule broken. This brief names its deliverables, its bar and its payout.

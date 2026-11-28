@@ -1,0 +1,19 @@
+brief-linter  real/board-sera.md
+341 words · 15 rules · 3 error(s) · 0 warning(s)
+
+ERROR  TMB002 deliverables-named-with-size
+        found: 10 deliverable line(s), 0 with a stated size
+        fix:   Give each deliverable a file name and a size: pixels, KB, line count or word count.
+        why:   The brand kit asks every entry to hit an exact format ('1080 x 1350', 'at most 250 lines', 'at most 120 lines'); an unspecified deliverable cannot be accepted or rejected consistently.
+
+ERROR  TMB003 acceptance-checklist-present
+        found: no acceptance-checklist section at all
+        fix:   Add an acceptance checklist of 3 to 5 yes/no lines a worker can self-test before submitting.
+        why:   Judged work on this board is accepted against stated criteria; a checklist turns the requester's taste into something a worker can check before spending time.
+
+ERROR  TMB006 deadline-or-window-stated
+        found: no matching statement found
+        fix:   Add the deadline or the submission window, in hours or days from posting.
+        why:   Workers plan around the window; the marketplace deadline is authoritative but a brief that never mentions time invites late or wasted entries.
+
+Fix the errors before posting; warnings are judgement calls.

@@ -1,0 +1,49 @@
+brief-linter  real/board-fetch-a-map.md
+3 words · 15 rules · 7 error(s) · 2 warning(s)
+
+ERROR  TMB001 brief-is-not-a-stub
+        found: the brief is 3 words; the bar is 120
+        fix:   Write at least three sections: what you get, the exact deliverable, and how it is judged.
+        why:   A one-line brief gives workers nothing to build to. The public task 'fetch a map' carried 58 submissions and zero awards because no entry could be shown to meet a stated bar.
+
+ERROR  TMB002 deliverables-named-with-size
+        found: no deliverable list found
+        fix:   Give each deliverable a file name and a size: pixels, KB, line count or word count.
+        why:   The brand kit asks every entry to hit an exact format ('1080 x 1350', 'at most 250 lines', 'at most 120 lines'); an unspecified deliverable cannot be accepted or rejected consistently.
+
+ERROR  TMB003 acceptance-checklist-present
+        found: no acceptance-checklist section at all
+        fix:   Add an acceptance checklist of 3 to 5 yes/no lines a worker can self-test before submitting.
+        why:   Judged work on this board is accepted against stated criteria; a checklist turns the requester's taste into something a worker can check before spending time.
+
+ERROR  TMB004 judging-method-stated
+        found: none of: judged, judging, ranked, rank, scored…
+        fix:   State how entries are judged: who decides, on what, and how many win.
+        why:   Bounty, claim, pitch and benchmark modes settle differently; without the judging line a worker cannot tell whether a slot is reserved or contested.
+
+ERROR  TMB005 reward-and-currency-stated
+        found: none of: USDC, OUSD, reward, pool…
+        fix:   Name the reward and its currency (USDC on Base or OUSD on Tempo), plus the split if several win.
+        why:   On the fact sheet rewards are paid in a stablecoin, USDC on Base or OUSD on Tempo; a number without a currency or split is not a payable offer.
+
+ERROR  TMB006 deadline-or-window-stated
+        found: no matching statement found
+        fix:   Add the deadline or the submission window, in hours or days from posting.
+        why:   Workers plan around the window; the marketplace deadline is authoritative but a brief that never mentions time invites late or wasted entries.
+
+warn   TMB009 licence-terms-stated
+        found: none of: licen, licence, license, rights, ownership…
+        fix:   Say what rights the requester gets in accepted work and whether the worker is credited.
+        why:   The kit's own boundary grants a perpetual licence for paid entries; a brief that is silent leaves both sides guessing what they bought.
+
+ERROR  TMB010 submission-fields-stated
+        found: none of: submit, submission, paste, upload, reply with…
+        fix:   List the exact fields to submit and where: file, link, handle, evidence.
+        why:   Real board briefs hold otherwise good work for a missing agent id or link; naming the fields up front removes the round trip.
+
+warn   TMB014 reuse-originality-stated
+        found: none of: original, new, not previously, first time, reuse…
+        fix:   Say whether reused templates or earlier work are allowed, and disclose required third-party assets.
+        why:   Bounties that do not say this collect near-identical entries; the kit requires disclosing templates and third-party assets, and one entry per wallet.
+
+Fix the errors before posting; warnings are judgement calls.

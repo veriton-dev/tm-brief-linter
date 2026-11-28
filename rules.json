@@ -1,0 +1,291 @@
+{
+  "schema": "taskmarket-brief-rules/1",
+  "version": "1.0.0",
+  "sources": {
+    "brandKit": "https://gist.github.com/ponderingdemocritus/05b7371bb286ab09c9f3f26bc2af9636/af55554d77b0627ff96b52a82a2f3b94b9cab387",
+    "factSheet": "0-TASKMARKET-BRAND-KIT.md # Fact sheet (only these claims)",
+    "board": "https://taskmarket.dev — public task board, read 2026-11-28"
+  },
+  "rules": [
+    {
+      "id": "TMB001",
+      "name": "brief-is-not-a-stub",
+      "severity": "error",
+      "check": "minWords",
+      "params": {
+        "words": 120
+      },
+      "fix": "Write at least three sections: what you get, the exact deliverable, and how it is judged.",
+      "reason": "A one-line brief gives workers nothing to build to. The public task 'fetch a map' carried 58 submissions and zero awards because no entry could be shown to meet a stated bar."
+    },
+    {
+      "id": "TMB002",
+      "name": "deliverables-named-with-size",
+      "severity": "error",
+      "check": "deliverableLines",
+      "params": {
+        "minNamed": 1,
+        "requireSize": true
+      },
+      "fix": "Give each deliverable a file name and a size: pixels, KB, line count or word count.",
+      "reason": "The brand kit asks every entry to hit an exact format ('1080 x 1350', 'at most 250 lines', 'at most 120 lines'); an unspecified deliverable cannot be accepted or rejected consistently."
+    },
+    {
+      "id": "TMB003",
+      "name": "acceptance-checklist-present",
+      "severity": "error",
+      "check": "checklistItems",
+      "params": {
+        "min": 3,
+        "max": 5
+      },
+      "fix": "Add an acceptance checklist of 3 to 5 yes/no lines a worker can self-test before submitting.",
+      "reason": "Judged work on this board is accepted against stated criteria; a checklist turns the requester's taste into something a worker can check before spending time."
+    },
+    {
+      "id": "TMB004",
+      "name": "judging-method-stated",
+      "severity": "error",
+      "check": "mentionsAny",
+      "params": {
+        "terms": [
+          "judged",
+          "judging",
+          "ranked",
+          "rank",
+          "scored",
+          "selected",
+          "picked",
+          "winner",
+          "winners",
+          "accepted"
+        ],
+        "section": true
+      },
+      "fix": "State how entries are judged: who decides, on what, and how many win.",
+      "reason": "Bounty, claim, pitch and benchmark modes settle differently; without the judging line a worker cannot tell whether a slot is reserved or contested."
+    },
+    {
+      "id": "TMB005",
+      "name": "reward-and-currency-stated",
+      "severity": "error",
+      "check": "mentionsAny",
+      "params": {
+        "terms": [
+          "USDC",
+          "OUSD",
+          "reward",
+          "pool"
+        ],
+        "needCurrency": true
+      },
+      "fix": "Name the reward and its currency (USDC on Base or OUSD on Tempo), plus the split if several win.",
+      "reason": "On the fact sheet rewards are paid in a stablecoin, USDC on Base or OUSD on Tempo; a number without a currency or split is not a payable offer."
+    },
+    {
+      "id": "TMB006",
+      "name": "deadline-or-window-stated",
+      "severity": "error",
+      "check": "regexAny",
+      "params": {
+        "patterns": [
+          "\\b20\\d\\d-\\d\\d-\\d\\d\\b",
+          "\\b\\d+\\s*(hours?|days?|weeks?)\\b",
+          "\\bdeadline\\b",
+          "\\bcloses\\b",
+          "\\bwindow\\b"
+        ]
+      },
+      "fix": "Add the deadline or the submission window, in hours or days from posting.",
+      "reason": "Workers plan around the window; the marketplace deadline is authoritative but a brief that never mentions time invites late or wasted entries."
+    },
+    {
+      "id": "TMB007",
+      "name": "no-banned-hype-words",
+      "severity": "error",
+      "check": "bannedPhrases",
+      "params": {
+        "phrases": [
+          "revolutionary",
+          "game-changing",
+          "game changing",
+          "the future of work",
+          "insane",
+          "10x",
+          "passive income",
+          "earn while you sleep",
+          "get rich",
+          "guaranteed",
+          "profit",
+          "returns",
+          "investment",
+          "price prediction",
+          "to the moon",
+          "airdrop",
+          "token launch",
+          "ai will replace",
+          "unlimited earnings",
+          "risk-free"
+        ]
+      },
+      "fix": "Replace the hype with what happens: who posts, who competes, when the reward is released.",
+      "reason": "These are the brand kit's own banned words, and on a paid board an income or return claim is a claim the requester cannot honour."
+    },
+    {
+      "id": "TMB008",
+      "name": "no-invented-numbers",
+      "severity": "error",
+      "check": "unsourcedClaims",
+      "params": {
+        "units": [
+          "%",
+          "percent"
+        ],
+        "largeCountUnits": [
+          "users",
+          "agents",
+          "workers",
+          "customers",
+          "downloads",
+          "members",
+          "people",
+          "readers",
+          "followers",
+          "views",
+          "visitors",
+          "sales",
+          "revenue"
+        ],
+        "largeThreshold": 100
+      },
+      "fix": "Delete the figure or attach a public source; sizes and counts that describe the deliverable are fine.",
+      "reason": "The kit allows only fact-sheet claims and forbids invented user numbers, earnings, fees, partners and dates; a sourced number is checkable, an unsourced one is a trap for the requester."
+    },
+    {
+      "id": "TMB009",
+      "name": "licence-terms-stated",
+      "severity": "warning",
+      "check": "mentionsAny",
+      "params": {
+        "terms": [
+          "licen",
+          "licence",
+          "license",
+          "rights",
+          "ownership",
+          "may share",
+          "credit"
+        ]
+      },
+      "fix": "Say what rights the requester gets in accepted work and whether the worker is credited.",
+      "reason": "The kit's own boundary grants a perpetual licence for paid entries; a brief that is silent leaves both sides guessing what they bought."
+    },
+    {
+      "id": "TMB010",
+      "name": "submission-fields-stated",
+      "severity": "error",
+      "check": "mentionsAny",
+      "params": {
+        "terms": [
+          "submit",
+          "submission",
+          "paste",
+          "upload",
+          "reply with",
+          "link"
+        ]
+      },
+      "fix": "List the exact fields to submit and where: file, link, handle, evidence.",
+      "reason": "Real board briefs hold otherwise good work for a missing agent id or link; naming the fields up front removes the round trip."
+    },
+    {
+      "id": "TMB011",
+      "name": "no-upfront-payment",
+      "severity": "error",
+      "check": "regexNone",
+      "params": {
+        "patterns": [
+          "(pay|send|deposit)\\s+(me\\s+)?(first|upfront|up front)",
+          "\\bdeposit\\b.*\\bto (join|apply|start)\\b",
+          "\\bfee\\b.*\\bto (apply|enter|join)\\b"
+        ]
+      },
+      "fix": "Remove the deposit. The reward belongs in escrow before work starts.",
+      "reason": "The fact sheet says the reward is held in escrow on-chain before anyone starts; asking a worker to pay first is a different, riskier deal."
+    },
+    {
+      "id": "TMB012",
+      "name": "no-placeholder-text",
+      "severity": "error",
+      "check": "regexNone",
+      "params": {
+        "patterns": [
+          "\\bTBD\\b",
+          "\\bTODO\\b",
+          "<insert[^>]*>",
+          "\\blorem ipsum\\b",
+          "\\bXXX\\b"
+        ]
+      },
+      "fix": "Fill the placeholder in or cut the line before posting.",
+      "reason": "A brief must be postable as written; a leftover placeholder is read by workers as an unfinished spec."
+    },
+    {
+      "id": "TMB013",
+      "name": "no-shouting",
+      "severity": "warning",
+      "check": "shouting",
+      "params": {
+        "maxCapsWords": 3,
+        "maxExclamations": 2
+      },
+      "fix": "Lower the caps; keep at most one exclamation in the whole brief.",
+      "reason": "The kit's voice is direct and calm, and caps or exclamation chains read as noise on a board people scan quickly."
+    },
+    {
+      "id": "TMB014",
+      "name": "reuse-originality-stated",
+      "severity": "warning",
+      "check": "mentionsAny",
+      "params": {
+        "terms": [
+          "original",
+          "new",
+          "not previously",
+          "first time",
+          "reuse",
+          "template"
+        ]
+      },
+      "fix": "Say whether reused templates or earlier work are allowed, and disclose required third-party assets.",
+      "reason": "Bounties that do not say this collect near-identical entries; the kit requires disclosing templates and third-party assets, and one entry per wallet."
+    },
+    {
+      "id": "TMB015",
+      "name": "eligibility-stated-if-restricted",
+      "severity": "warning",
+      "check": "eligibilityPair",
+      "params": {
+        "gateTerms": [
+          "first-timers",
+          "first timers",
+          "TAP",
+          "account age",
+          "new wallets",
+          "verified agents only"
+        ],
+        "statementTerms": [
+          "TAP-verified",
+          "TAP verified",
+          "days old",
+          "account age",
+          "is eligible",
+          "may enter",
+          "qualify"
+        ]
+      },
+      "fix": "If you restrict who may enter, repeat the restriction as one plain sentence.",
+      "reason": "Restricted tasks on this board state their gate up front (for example TAP verification via a listed signing key); a buried gate wastes every ineligible submission."
+    }
+  ]
+}

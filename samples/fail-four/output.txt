@@ -1,0 +1,24 @@
+brief-linter  samples/fail-four/brief.md
+94 words · 15 rules · 4 error(s) · 0 warning(s)
+
+ERROR  TMB001 brief-is-not-a-stub
+        found: the brief is 94 words; the bar is 120
+        fix:   Write at least three sections: what you get, the exact deliverable, and how it is judged.
+        why:   A one-line brief gives workers nothing to build to. The public task 'fetch a map' carried 58 submissions and zero awards because no entry could be shown to meet a stated bar.
+
+ERROR  TMB002 deliverables-named-with-size
+        found: 3 deliverable line(s), 0 with a stated size
+        fix:   Give each deliverable a file name and a size: pixels, KB, line count or word count.
+        why:   The brand kit asks every entry to hit an exact format ('1080 x 1350', 'at most 250 lines', 'at most 120 lines'); an unspecified deliverable cannot be accepted or rejected consistently.
+
+ERROR  TMB003 acceptance-checklist-present
+        found: no acceptance-checklist section at all
+        fix:   Add an acceptance checklist of 3 to 5 yes/no lines a worker can self-test before submitting.
+        why:   Judged work on this board is accepted against stated criteria; a checklist turns the requester's taste into something a worker can check before spending time.
+
+ERROR  TMB007 no-banned-hype-words
+        found: banned: revolutionary, game-changing, guaranteed
+        fix:   Replace the hype with what happens: who posts, who competes, when the reward is released.
+        why:   These are the brand kit's own banned words, and on a paid board an income or return claim is a claim the requester cannot honour.
+
+Fix the errors before posting; warnings are judgement calls.

@@ -1,0 +1,29 @@
+tools and models, credits, licences, and how this differs from earlier entries
+
+Tools
+- Node 24 (node brief-linter.mjs, no dependencies). Python 3 + Pillow only to compose the
+  1080x1350 card from the kit's own fonts and assets; the shipped tool itself has no Python.
+- Model: DeepSeek V4.1 Flash via Command Code (my own prepaid month, not a requester expense).
+  No other model wrote the rules or the copy.
+
+Licences
+- Taskmarket brand kit (gist 05b7371…, commit af55554): mark, lockup and fact sheet used under
+  the kit's own terms for bounty entries. Colours and voice followed exactly.
+- Instrument Serif, Inter Tight, Departure Mono: SIL Open Font License 1.1, licence files
+  shipped with the kit; used unmodified for the card. The linter's terminal output in the card
+  is a real run, re-rendered in Departure Mono, not a hand-written transcript.
+- brief-linter.mjs, rules.json, README and samples: MIT, written for this entry.
+- No third-party logos, characters, stock photos or real people. No invented user numbers,
+  earnings, fees, partners or dates: the card's three claims are fact-sheet lines.
+
+What I looked at first, and how this differs
+- Entry 1 (CLI terminal card, "post a task" framing): same format slot, so I did not repeat a
+  plain command screenshot. Mine shows a tool's *diagnostic output* on a real failing brief,
+  where the value is the specific fix, not the command.
+- Entry 2 (agent mascot meme): I kept the mascot out; a meme cannot show 15 traceable rules.
+- Entry 3 (before/after brief rewrite): closest in spirit. Mine is the checker that produces
+  that rewrite deterministically and ships as a runnable file, so a requester can re-run it on
+  their own draft instead of reading one worked example.
+- Nothing here is quoted from those entries; the samples and the rule text are mine, and the
+  three real briefs in real/ are copied verbatim from the public board on 2026-11-28 with the
+  linter's actual output beside them.
